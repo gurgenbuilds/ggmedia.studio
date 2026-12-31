@@ -4,18 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GG Media</title>
-<meta name="description" content="GG Media makes YouTube channels with long, funny videos about the shows and films people grew up with.">
-<meta name="theme-color" content="#182126">
+<meta name="description" content="Long-form deep dives into the stories you grew up with. One question per video, answered properly.">
+<meta name="theme-color" content="#fff8e8">
 <link rel="canonical" href="{{COMPANYURL}}/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23182126'/%3E%3Cpath d='M22 14v36l30-18z' fill='%23ffd34e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="front.css">
+<script src="front.js" defer></script>
 </head>
 <body>
-<header><div class="wrap"><h1>GG Media</h1><p>We make YouTube channels about the shows and films people grew up with. Pick one.</p></div></header>
-<main>
+<nav class="bar" aria-label="Main navigation"><div class="wrap"><a class="brand" href="./"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></i>GG Media</a>
+<div class="links">{{NAV}}<a href="#contact">Contact</a></div></div></nav>
+<header><div class="wrap hero">
+  <div class="pitch"><h1>Long-form deep dives into the stories you <mark>grew up with.</mark></h1>
+    <p>One question per video, answered properly. Every channel is built for fans who want the whole story, not the ten-minute version.</p>
+    <a class="button" href="#channels">See the channels</a></div>
+  <div class="stage" data-tilt><div class="pile">
+{{PILE}}
+    <svg class="spark s1" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg><svg class="spark s2" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg><svg class="spark s3" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg>
+  </div></div>
+</div></header>
+<main id="channels">
 {{DOORS}}
 </main>
-<footer><div class="wrap"><p>Get in touch</p><a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+<footer id="contact"><div class="wrap"><p>Get in touch</p><a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
 <small>Unofficial fan commentary. Not affiliated with the makers or owners of the shows and films discussed.</small></div></footer>
 </body>
 </html>

@@ -132,11 +132,17 @@ const card = (v, img, cls = 'card reveal', h = 'h3', eager = false) => `<article
     ...cfg.sisterChannels.map(c => ({ ...c, v: sisters[c.channelId] }))];
   for (const d of doors) if (d.v) d.img = await thumb(d.v);
   fill.COMPANYURL = esc(cfg.company.url);
-  fill.DOORS = doors.map(d => `<section class="door" style="--c:${d.color}"><div class="wrap">
+  const slug = d => d.name.toLowerCase().replace(/^the /, '').replace(/[^a-z]+/g, '-');
+  const img = d => (d.img.startsWith('http') ? d.img : cfg.path + '/' + d.img);
+  fill.NAV = doors.map(d => `<a href="#${slug(d)}">${esc(d.name.replace(/^The | Department$/g, ''))}</a>`).join('');
+  // Back to front: the first channel lies on top.
+  const spots = [{ x: '25%', y: '43%', z: 110 }, { x: '2%', y: '22%', z: 50 }, { x: '22%', y: '0%', z: 0 }];
+  fill.PILE = doors.slice(0, 3).map((d, i) => d.v ? `<a class="slab${i ? '' : ' dark'}" href="${esc(d.url)}" style="--c:${d.color};--x:${spots[i].x};--y:${spots[i].y};--z:${spots[i].z}px;--w:${(2 - i) * 0.14}s"><span>${esc(d.name)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><img src="${img(d)}" width="1280" height="720" alt=""></a>` : '').reverse().join('\n');
+  fill.DOORS = doors.map(d => `<section class="door" id="${slug(d)}" style="--c:${d.color}"><div class="wrap">
 <div class="intro"><h2><a href="${esc(d.url)}">${esc(d.name)}</a></h2><p>${esc(d.about)}</p><a class="button" href="${esc(d.url)}">${d.url.startsWith('http') ? 'Visit on YouTube' : 'Visit the site'}</a></div>
-${d.v ? `<a class="new" href="${watch(d.v)}"><span class="thumb"><img src="${d.img.startsWith('http') ? d.img : cfg.path + '/' + d.img}" width="1280" height="720" alt="">${play}</span><span class="newest">Latest video</span><strong>${esc(d.v.title)}</strong></a>` : ''}
+${d.v ? `<a class="new" href="${watch(d.v)}"><span class="thumb"><img src="${img(d)}" width="1280" height="720" alt="">${play}</span><span class="newest">Latest video</span><strong>${esc(d.v.title)}</strong></a>` : ''}
 </div></section>`).join('\n');
   fs.writeFileSync(path.join(top, 'index.html'), page('front.html'));
-  fs.copyFileSync(path.join(root, 'src', 'front.css'), path.join(top, 'front.css'));
+  for (const f of ['front.css', 'front.js']) fs.copyFileSync(path.join(root, 'src', f), path.join(top, f));
   console.log('Built', db.length, 'videos into', path.relative(root, dist) + '/');
 })();

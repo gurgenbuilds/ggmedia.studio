@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cartoon Department</title>
+<meta name="description" content="{{TAGLINE}}">
+<meta name="theme-color" content="#42b9df">
+<meta property="og:title" content="The Cartoon Department">
+<meta property="og:description" content="{{TAGLINE}}">
+<meta property="og:type" content="website">
+{{HEAD}}
+<link rel="icon" href="assets/logo-96.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#videos">Skip to the videos</a>
+<header class="wrap top">
+  <a class="identity" href="#top"><img src="assets/logo-96.png" width="48" height="48" alt=""><span>The Cartoon<br>Department</span></a>
+  <nav aria-label="Main navigation"><a href="#videos">Videos</a><a href="#about">About</a><a href="#channels">Channels</a></nav>
+</header>
+<main id="top">
+  <section class="wrap">
+    <h1 class="sr">The Cartoon Department</h1>
+    <div class="banner"><div class="stage">
+      <img class="base" src="assets/banner.webp" srcset="assets/banner-small.webp 1280w, assets/banner.webp 2560w" sizes="(max-width: 800px) 800px, 1240px" width="2560" height="518" alt="The Cartoon Department">
+      <div class="badge" data-eye><img src="assets/logo.webp" width="512" height="512" alt="">
+        <svg viewBox="0 0 1600 1600" aria-hidden="true"><circle cx="841" cy="601" r="86" fill="#fff"/><g class="pupil"><circle cx="841" cy="601" r="80" fill="#14131c"/><circle cx="868" cy="566" r="26" fill="#fff"/><circle cx="821" cy="635" r="11" fill="#fff"/></g></svg></div>
+      <i class="bubble" style="--x:20.5%;--s:1.5%;--d:9s;--w:-2s"></i><i class="bubble" style="--x:24%;--s:.9%;--d:7s;--w:-5s"></i><i class="bubble" style="--x:42%;--s:.8%;--d:8s;--w:-1s"></i><i class="bubble" style="--x:74.5%;--s:1.6%;--d:10s;--w:-6s"></i><i class="bubble" style="--x:77.5%;--s:1%;--d:8s;--w:-3s"></i>
+      <svg class="spark" style="--x:25%;--y:16%;--w:0s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg>
+      <svg class="spark" style="--x:73.5%;--y:20%;--w:-1.3s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg>
+      <svg class="spark" style="--x:76%;--y:78%;--w:-2.4s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/></svg>
+    </div></div>
+  </section>
+
+  <section class="wrap latest" id="latest" aria-label="Latest video">
+    <p class="label"><span class="dot"></span>Latest video</p>
+    {{LATEST}}
+    <a class="button subscribe" href="{{SUBSCRIBE}}">Subscribe</a>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2 class="big reveal">About</h2>
+    <div class="about-row reveal">
+      <div class="about-logo" data-eye><img src="assets/logo.webp" width="512" height="512" alt="" loading="lazy">
+        <svg viewBox="0 0 1600 1600" aria-hidden="true"><circle cx="841" cy="601" r="86" fill="#fff"/><g class="pupil"><circle cx="841" cy="601" r="80" fill="#14131c"/><circle cx="868" cy="566" r="26" fill="#fff"/><circle cx="821" cy="635" r="11" fill="#fff"/></g></svg></div>
+      <div><p>{{TAGLINE}}</p><a class="under" href="{{SPOTIFY}}">Listen on Spotify</a></div>
+    </div>
+  </section>
+
+  <div class="clouds" aria-hidden="true"></div>
+  <section class="browse" id="videos"><div class="wrap">
+    <div class="browse-head reveal"><h2 class="big">More videos</h2>
+      <div class="search"><label for="search">Search videos</label><input id="search" type="search" placeholder="What’s your question?" autocomplete="off"></div></div>
+    <div class="filters" role="group" aria-label="Video topics"><button type="button" aria-pressed="true" data-topic="">All</button>{{TOPICS}}</div>
+    <p class="status" role="status"></p>
+    <div class="grid">
+{{GRID}}
+    </div>
+    <a class="under" href="{{CHANNEL}}/videos">All videos on YouTube</a>
+  </div></section>
+
+  <section class="popular"><div class="wrap"><h2 class="big reveal">Most watched</h2>{{POPULAR}}</div></section>
+
+  <section class="channels" id="channels"><div class="wrap">
+    <h2 class="big reveal">Sister channels</h2>
+    <ul class="sisters reveal">{{SISTERS}}</ul>
+  </div></section>
+{{CONTACT}}
+</main>
+<footer><div class="wrap">
+  <p class="huge" aria-hidden="true">More questions?</p>
+  <div class="foot"><a class="button subscribe" href="{{SUBSCRIBE}}">Subscribe</a><a class="under" href="{{CHANNEL}}">{{HANDLE}}</a></div>
+  <p class="company">Part of <a class="under" href="../">{{COMPANY}}</a>. Questions? <a class="under" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+  <p class="notice">Unofficial fan commentary. Not affiliated with Nickelodeon, Paramount or United Plankton Pictures.</p>
+</div></footer>
+<dialog class="player" aria-label="Video player"><button type="button" class="close">Close</button><div class="frame"></div></dialog>
+</body>
+</html>

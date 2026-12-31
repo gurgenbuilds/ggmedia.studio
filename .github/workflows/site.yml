@@ -1,0 +1,47 @@
+name: Website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'   # look for new uploads every half hour
+    - cron: '22 4 * * *'     # once a day: refresh view counts and thumbnails
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      FULL: ${{ github.event_name != 'schedule' || github.event.schedule == '22 4 * * *' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        run: node build.js --fetch --check-only ${{ env.FULL == 'true' && '--full' || '' }}
+      - name: Save the video lists
+        run: |
+          git add videos.json sisters.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update video list"
+          git push
+      - if: env.FULL == 'true' || steps.check.outputs.changed == 'true'
+        run: node build.js
+      - if: env.FULL == 'true' || steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        if: env.FULL == 'true' || steps.check.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4

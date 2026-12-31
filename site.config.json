@@ -1,0 +1,61 @@
+{
+  "channelId": "UC8YNKfi35vAXH7_K8d6zUeQ",
+  "handle": "@TheCartoonDepartment",
+  "path": "cartoon",
+  "siteUrl": "https://ggmedia.studio/cartoon",
+  "tagline": "Long, light and funny videos answering one question about SpongeBob SquarePants, for fans who grew up with the show.",
+  "spotify": "https://open.spotify.com/show/25eviouzaJ3sgpIlb8lCQy",
+  "contactKey": "",
+  "sisterChannels": [
+    {
+      "name": "The Mystery Department",
+      "about": "Harry Potter",
+      "url": "https://www.youtube.com/@TheMysteryDepartment0",
+      "channelId": "UCdslBb5wS_OfO4yzkOAV6ug",
+      "color": "#5b3fa0"
+    },
+    {
+      "name": "The Chemistry Department",
+      "about": "Breaking Bad",
+      "url": "https://www.youtube.com/@TheChemistryDepartment",
+      "channelId": "UC9EfI4euABHTscWbu5Mm0Fg",
+      "color": "#2f8f5b"
+    }
+  ],
+  "topics": [
+    {
+      "name": "SpongeBob",
+      "match": "spongebob (?!movie|episode|villains)"
+    },
+    {
+      "name": "Squidward",
+      "match": "squidward"
+    },
+    {
+      "name": "Mr. Krabs",
+      "match": "krabs|krusty krab"
+    },
+    {
+      "name": "Plankton",
+      "match": "plankton"
+    },
+    {
+      "name": "Patrick",
+      "match": "patrick"
+    },
+    {
+      "name": "Bikini Bottom",
+      "match": "bikini bottom|underwater|larry|villains"
+    },
+    {
+      "name": "Rankings",
+      "match": "ranking|most chaotic|worst|greatest"
+    }
+  ],
+  "company": {
+    "name": "GG Media",
+    "url": "https://ggmedia.studio",
+    "email": "contact@ggmedia.studio"
+  },
+  "color": "#42b9df"
+}

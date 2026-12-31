@@ -1,0 +1,7 @@
+/* The Chemistry Department: desert night, emerald badge, gold lettering, a blue crystal. */
+:root{--blue:#1e4d3a;--yellow:#e2bf6c;--red:#e0703a;--paper:#f6efde;--on-main:#f6efde;--edge:#0d1f18;--glow:#58c4dc;--hover:#f6efde24;--pressed-text:#1e4d3a}
+/* Desert mesas instead of clouds. */
+.clouds{height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 70'%3E%3Cpath d='M0 70V48H40L52 30H112L122 48H170L178 40H206L214 48H262L276 20H350L362 48H404L412 38H446L452 48H480V70Z' fill='%231e4d3a' stroke='%23182126' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M0 70V50H480V70Z' fill='%231e4d3a'/%3E%3C/svg%3E") 0 0/480px 70px repeat-x}
+.stage .spark{width:1.4%}
+/* On small screens the banner is cut less, so the channel name stays readable. */
+@media(max-width:760px){.stage{width:max(100%,560px)}}

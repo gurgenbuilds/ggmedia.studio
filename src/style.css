@@ -1,9 +1,10 @@
 @font-face{font-family:Dela;src:url(assets/fonts/dela.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Onest;src:url(assets/fonts/onest.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--ink:#182126;--blue:#42b9df;--yellow:#ffd34e;--red:#ef4b3c;--pop:cubic-bezier(.3,1.5,.5,1)}
+/* Colours: --blue = the channel's main colour (video section), --yellow = buttons and highlights. Each channel sets its own in theme.css. */
+:root{--ink:#182126;--blue:#42b9df;--yellow:#ffd34e;--red:#ef4b3c;--paper:#fff;--on-main:var(--ink);--edge:var(--ink);--glow:var(--blue);--pop:cubic-bezier(.3,1.5,.5,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;color:var(--ink);background:#fff;font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 img{display:block;max-width:100%;height:auto}
@@ -53,7 +54,7 @@ time{display:block;margin-top:14px;font-size:15px}
 
 .thumb{display:block;position:relative;overflow:hidden;border:3px solid var(--ink);background:var(--ink);transition:transform .35s var(--pop),box-shadow .25s}
 .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
-a:hover>.thumb,a:focus-visible>.thumb{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink)}
+a:hover>.thumb,a:focus-visible>.thumb{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--edge)}
 a:hover>.thumb img{transform:scale(1.04)}
 .play{position:absolute;right:14px;bottom:14px;width:52px;height:52px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--ink);border-radius:50%;transform:scale(0);transition:transform .35s var(--pop)}
 .play svg{width:24px;margin-left:2px;fill:var(--ink)}
@@ -67,15 +68,15 @@ a:hover .play,a:focus-visible .play,.feature .play{transform:scale(1)}
 
 .clouds{height:64px;margin-bottom:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 64'%3E%3Cpath d='M0 64V40Q30 8 74 26Q110-8 160 18Q196 4 224 30Q262 6 300 24Q344-6 386 22Q440 6 480 40V64Z' fill='%2342b9df' stroke='%23182126' stroke-width='4'/%3E%3Cpath d='M0 64V44H480V64Z' fill='%2342b9df'/%3E%3C/svg%3E") 0 0/480px 64px repeat-x;animation:drift 50s linear infinite}
 @keyframes drift{to{background-position-x:480px}}
-.browse{background:var(--blue);padding:60px 0 90px}
+.browse{background:var(--blue);color:var(--on-main);padding:60px 0 90px}
 .browse-head{display:flex;justify-content:space-between;align-items:end;gap:40px}
 .search{flex:0 1 460px}.search label{display:block;font-weight:600;font-size:18px;margin-bottom:8px}
 input:not([type=hidden],[type=checkbox]),select,textarea{width:100%;background:#fff;border:3px solid var(--ink);padding:13px 15px;transition:box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:0;box-shadow:5px 5px 0 var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 18px}
-.filters button{background:none;border:3px solid var(--ink);padding:8px 18px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s var(--pop)}
-.filters button:hover{background:#fff;transform:translateY(-2px)}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.filters button{background:none;border:3px solid currentColor;padding:8px 18px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s var(--pop)}
+.filters button:hover{background:var(--hover,#fff);transform:translateY(-2px)}
+.filters button[aria-pressed=true]{background:var(--on-main);border-color:var(--on-main);color:var(--pressed-text,#fff)}
 .status{min-height:26px;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:38px 30px;margin:14px 0 50px}
 .card{grid-column:span 2}.grid:not(.filtered) .card:nth-child(-n+2){grid-column:span 3}
@@ -99,7 +100,7 @@ textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22
 footer{background:var(--ink);color:#fff;padding:76px 0 40px}
 .huge{font:400 clamp(38px,9vw,124px)/1 Dela,sans-serif;letter-spacing:-.02em;color:var(--yellow)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:36px;margin:40px 0 66px}
-footer .button{color:var(--ink);box-shadow:5px 5px 0 var(--blue)}footer .button:hover{box-shadow:8px 8px 0 var(--blue)}
+footer .button{color:var(--ink);box-shadow:5px 5px 0 var(--glow)}footer .button:hover{box-shadow:8px 8px 0 var(--glow)}
 footer :focus-visible{outline-color:#fff}
 .notice{font-size:15px}
 
@@ -127,3 +128,7 @@ footer :focus-visible{outline-color:#fff}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bubble,.spark{display:none}.js .reveal{opacity:1;transform:none}}
 .company{margin-bottom:14px}
+
+/* Channels without the cartoon eye: a plain round logo. */
+.about-logo.plain img,.identity img.round{border-radius:50%;border:3px solid var(--ink)}
+.banner .base.cover{aspect-ratio:2560/518;object-fit:cover}

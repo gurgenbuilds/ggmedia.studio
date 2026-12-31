@@ -1,61 +1,138 @@
 {
-  "channelId": "UC8YNKfi35vAXH7_K8d6zUeQ",
-  "handle": "@TheCartoonDepartment",
-  "path": "cartoon",
-  "siteUrl": "https://ggmedia.studio/cartoon",
-  "tagline": "Long, light and funny videos answering one question about SpongeBob SquarePants, for fans who grew up with the show.",
-  "spotify": "https://open.spotify.com/show/25eviouzaJ3sgpIlb8lCQy",
+  "siteUrl": "https://ggmedia.studio",
   "contactKey": "",
-  "sisterChannels": [
-    {
-      "name": "The Mystery Department",
-      "about": "Harry Potter",
-      "url": "https://www.youtube.com/@TheMysteryDepartment0",
-      "channelId": "UCdslBb5wS_OfO4yzkOAV6ug",
-      "color": "#5b3fa0"
-    },
-    {
-      "name": "The Chemistry Department",
-      "about": "BB / BCS Universe",
-      "url": "https://www.youtube.com/@TheChemistryDepartment",
-      "channelId": "UC9EfI4euABHTscWbu5Mm0Fg",
-      "color": "#2f8f5b"
-    }
-  ],
-  "topics": [
-    {
-      "name": "SpongeBob",
-      "match": "spongebob (?!movie|episode|villains)"
-    },
-    {
-      "name": "Squidward",
-      "match": "squidward"
-    },
-    {
-      "name": "Mr. Krabs",
-      "match": "krabs|krusty krab"
-    },
-    {
-      "name": "Plankton",
-      "match": "plankton"
-    },
-    {
-      "name": "Patrick",
-      "match": "patrick"
-    },
-    {
-      "name": "Bikini Bottom",
-      "match": "bikini bottom|underwater|larry|villains"
-    },
-    {
-      "name": "Rankings",
-      "match": "ranking|most chaotic|worst|greatest"
-    }
-  ],
   "company": {
     "name": "GG Media",
     "url": "https://ggmedia.studio",
     "email": "contact@ggmedia.studio"
   },
-  "color": "#42b9df"
+  "channels": [
+    {
+      "path": "cartoon",
+      "name": "The Cartoon Department",
+      "about": "SpongeBob SquarePants",
+      "channelId": "UC8YNKfi35vAXH7_K8d6zUeQ",
+      "handle": "@TheCartoonDepartment",
+      "tagline": "Long, light and funny videos answering one question about SpongeBob SquarePants, for fans who grew up with the show.",
+      "spotify": "https://open.spotify.com/show/25eviouzaJ3sgpIlb8lCQy",
+      "color": "#42b9df",
+      "doorText": "#182126",
+      "notice": "Unofficial fan commentary. Not affiliated with Nickelodeon, Paramount or United Plankton Pictures.",
+      "assets": "assets",
+      "topics": [
+        {
+          "name": "SpongeBob",
+          "match": "spongebob (?!movie|episode|villains)"
+        },
+        {
+          "name": "Squidward",
+          "match": "squidward"
+        },
+        {
+          "name": "Mr. Krabs",
+          "match": "krabs|krusty krab"
+        },
+        {
+          "name": "Plankton",
+          "match": "plankton"
+        },
+        {
+          "name": "Patrick",
+          "match": "patrick"
+        },
+        {
+          "name": "Bikini Bottom",
+          "match": "bikini bottom|underwater|larry|villains"
+        },
+        {
+          "name": "Rankings",
+          "match": "ranking|most chaotic|worst|greatest"
+        }
+      ]
+    },
+    {
+      "path": "chemistry",
+      "name": "The Chemistry Department",
+      "about": "Breaking Bad & Better Call Saul",
+      "channelId": "UC9EfI4euABHTscWbu5Mm0Fg",
+      "handle": "@thechemistrydepartment",
+      "tagline": "Long investigations into the decisions, lies and schemes of Breaking Bad and Better Call Saul, one question at a time.",
+      "spotify": "https://open.spotify.com/show/3t2jHj4YZORNnEJurvM1SH",
+      "color": "#1e4d3a",
+      "doorText": "#f6efde",
+      "notice": "Unofficial fan commentary. Not affiliated with AMC, Sony Pictures Television or the makers of Breaking Bad and Better Call Saul.",
+      "images": {
+        "banner": "https://yt3.googleusercontent.com/BU7v0PmzZD_ytLIxE6CvUAn3Ea4fJYAebt94H-PoFvp2sftv9mNscFWINTQzw6r5GQQ6csku9Q=w{w}-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "logo": "https://yt3.googleusercontent.com/itquTySJwLrjvaXN_RRGooZIYIEWTYsovaRJxv-MhGNvgOcADI2E06V4KHQw8GuPNF5nAl9X4w=s{s}-c-k-c0x00ffffff-no-rj"
+      },
+      "topics": [
+        {
+          "name": "Walter White",
+          "match": "walt|heisenberg"
+        },
+        {
+          "name": "Jesse",
+          "match": "jesse|el camino"
+        },
+        {
+          "name": "Saul",
+          "match": "saul"
+        },
+        {
+          "name": "Gus",
+          "match": "gus|fring"
+        },
+        {
+          "name": "The Schraders",
+          "match": "hank|marie|schrader"
+        },
+        {
+          "name": "Skyler",
+          "match": "skyler"
+        }
+      ]
+    },
+    {
+      "path": "mystery",
+      "name": "The Mystery Department",
+      "about": "Harry Potter",
+      "channelId": "UCdslBb5wS_OfO4yzkOAV6ug",
+      "handle": "@TheMysteryDepartment0",
+      "tagline": "Long investigations into the mysteries of Harry Potter, from the books to the films. One question. Every clue.",
+      "spotify": "https://open.spotify.com/show/23jIQBTilMxfjxe0Hn3ZMI",
+      "color": "#1c2b55",
+      "doorText": "#f3ecdc",
+      "notice": "Unofficial fan commentary. Not affiliated with Warner Bros., HBO, J.K. Rowling or Wizarding World.",
+      "images": {
+        "banner": "https://yt3.googleusercontent.com/Gwq741VRrMi-QEa_P7VSaAXEXqjtASn4sWcTDWyrVesfrB8WjZOwIbbU7ddSmF4RFm184wR2=w{w}-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "logo": "https://yt3.googleusercontent.com/--w5czO0jPId40u0lCxafna6yfLLzOtcvrCf_0bn6luvTl_jiEkUybQRdS_Dxwf5Fr1dLXbHvQ=s{s}-c-k-c0x00ffffff-no-rj"
+      },
+      "topics": [
+        {
+          "name": "Voldemort",
+          "match": "voldemort|horcrux|riddle"
+        },
+        {
+          "name": "Dumbledore",
+          "match": "dumbledore"
+        },
+        {
+          "name": "Snape",
+          "match": "snape"
+        },
+        {
+          "name": "Harry",
+          "match": "harry"
+        },
+        {
+          "name": "Hogwarts",
+          "match": "hogwarts|headmaster|trelawney"
+        },
+        {
+          "name": "Books vs films",
+          "match": "films?|movie"
+        }
+      ]
+    }
+  ]
 }

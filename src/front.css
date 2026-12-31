@@ -24,7 +24,7 @@ mark{color:inherit;background:linear-gradient(var(--yellow),var(--yellow)) 0 92%
 .stage{perspective:1300px}
 .pile{position:relative;aspect-ratio:1/.92;transform-style:preserve-3d;transform:rotateX(calc(9deg + var(--rx,0deg))) rotateY(calc(-17deg + var(--ry,0deg))) rotateZ(2deg);transition:transform .35s ease-out}
 /* The link itself stays put, only its face comes forward: the mouse can never lose it halfway. */
-.slab{position:absolute;width:74%;left:var(--x);top:var(--y);transform:translateZ(var(--z));transform-style:preserve-3d;color:#fff;animation:drop .7s var(--w) cubic-bezier(.2,.9,.3,1.15) backwards}
+.slab{position:absolute;width:74%;left:var(--x);top:var(--y);transform:translateZ(var(--z));transform-style:preserve-3d;color:var(--t,#fff);animation:drop .7s var(--w) cubic-bezier(.2,.9,.3,1.15) backwards}
 .face{display:block;font-weight:400;background:var(--c);border:3px solid var(--ink);border-radius:10px;padding:9px;
 box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink),7px 7px 0 var(--ink),8px 8px 0 var(--ink),9px 9px 0 var(--ink),10px 10px 0 var(--ink),34px 40px 34px #18212638;
 transition:transform .3s ease-out}
@@ -34,16 +34,17 @@ transition:transform .3s ease-out}
 .slab img{aspect-ratio:16/9;object-fit:cover;border:3px solid var(--ink);border-radius:4px}
 .slab span{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 clamp(13px,1.35vw,18px)/1.2 Dela,sans-serif;padding:0 4px 9px}
 .slab svg{width:20px;flex:none;fill:currentColor}
-.slab.dark{color:var(--ink)}
 .spark{position:absolute;width:30px;fill:var(--yellow);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;animation:twinkle 4s ease-in-out infinite}
 .s1{right:3%;top:2%;transform:translateZ(90px)}.s2{left:2%;bottom:15%;width:22px;animation-delay:-1.4s}.s3{right:6%;bottom:0;width:20px;animation-delay:-2.6s}
 @keyframes twinkle{0%,100%{scale:.4;rotate:0deg;opacity:.3}50%{scale:1;rotate:45deg;opacity:1}}
-.door{background:var(--c);color:#fff;border-top:4px solid var(--ink);padding:64px 0}
-.door:first-child{color:var(--ink)}
+.door{background:var(--c);color:var(--t,#fff);border-top:4px solid var(--ink);padding:64px 0}
 .door .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .new{perspective:1000px}
 h2{font:400 clamp(32px,4.3vw,60px)/1.05 Dela,sans-serif;letter-spacing:-.015em}
 .intro p{font-size:22px;margin:14px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:16px 18px}
+.button.red{background:#ff2d2d;color:#fff}
+.button.spotify{background:#1ed760;display:inline-flex;align-items:center;gap:9px}.button.spotify svg{width:20px;fill:var(--ink)}
 .button{display:inline-block;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:13px 30px;font-weight:700;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s}
 .button:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .thumb{display:block;position:relative;border:3px solid var(--ink);background:var(--ink);border-radius:6px;transform:rotateY(-9deg) rotateX(3deg);box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink),7px 7px 0 var(--ink),8px 8px 0 var(--ink),24px 28px 28px #18212640;transition:transform .45s var(--pop)}
@@ -56,5 +57,5 @@ h2{font:400 clamp(32px,4.3vw,60px)/1.05 Dela,sans-serif;letter-spacing:-.015em}
 footer{color:#fff;padding:72px 0 40px}footer p{font-size:20px}
 footer a{font:400 clamp(21px,4.6vw,60px)/1.2 Dela,sans-serif;color:var(--yellow);background:linear-gradient(currentColor,currentColor) 0 100%/0 4px no-repeat;transition:background-size .35s}
 footer a:hover{background-size:100% 4px}small{display:block;font-size:15px;margin-top:56px}
-@media(max-width:760px){.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:38px;padding:38px 0 60px}.bar .wrap{min-height:58px}.links a:not(:last-child){display:none}.pile{width:94%}.door{padding:44px 0}.door .wrap{grid-template-columns:1fr;gap:32px}.intro p{margin:8px 0 22px}}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:38px;padding:38px 0 60px}.bar .wrap{min-height:58px}.links a:not(:last-child){display:none}.pile{width:94%}.door{padding:44px 0}.door .wrap{grid-template-columns:1fr;gap:32px}.intro p{margin:8px 0 22px}.actions{gap:12px}.actions .button{padding:11px 18px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

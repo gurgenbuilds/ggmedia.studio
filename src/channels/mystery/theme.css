@@ -1,0 +1,7 @@
+/* The Mystery Department: midnight blue, gold lettering, parchment. */
+:root{--blue:#1c2b55;--yellow:#e0bf6e;--red:#d9534f;--paper:#f3ecdc;--on-main:#f3ecdc;--edge:#0b1330;--glow:#8fa9e8;--hover:#f3ecdc24;--pressed-text:#1c2b55}
+/* Castle battlements instead of clouds. */
+.clouds{height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64'%3E%3Cpath d='M0 64V30H20V18H36V30H56V18H72V30H92V8H100V2H108V8H116V30H136V18H152V30H172V18H188V30H208V18H224V30H240V64Z' fill='%231c2b55' stroke='%23182126' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M0 64V32H240V64Z' fill='%231c2b55'/%3E%3C/svg%3E") 0 0/240px 64px repeat-x}
+.stage .spark{width:1.4%}
+/* On small screens the banner is cut less, so the channel name stays readable. */
+@media(max-width:760px){.stage{width:max(100%,560px)}}

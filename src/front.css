@@ -28,8 +28,8 @@ mark{color:inherit;background:linear-gradient(var(--yellow),var(--yellow)) 0 92%
 .face{display:block;font-weight:400;background:var(--c);border:3px solid var(--ink);border-radius:10px;padding:9px;
 box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink),7px 7px 0 var(--ink),8px 8px 0 var(--ink),9px 9px 0 var(--ink),10px 10px 0 var(--ink),34px 40px 34px #18212638;
 transition:transform .3s ease-out}
-/* Always ends 90px in front of the highest card (110px), wherever the card lies in the pile. */
-.slab:hover .face,.slab:focus-visible .face{transform:translateZ(calc(200px - var(--z)))}
+/* Always ends 35px in front of the highest card (110px), wherever the card lies in the pile. */
+.slab:hover .face,.slab:focus-visible .face{transform:translateZ(calc(145px - var(--z)))}
 @keyframes drop{from{opacity:0;transform:translateZ(calc(var(--z) + 260px)) translateY(-90px) rotateZ(6deg)}}
 .slab img{aspect-ratio:16/9;object-fit:cover;border:3px solid var(--ink);border-radius:4px}
 .slab span{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 clamp(13px,1.35vw,18px)/1.2 Dela,sans-serif;padding:0 4px 9px}

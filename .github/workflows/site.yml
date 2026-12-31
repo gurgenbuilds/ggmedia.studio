@@ -45,6 +45,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: site-${{ github.run_attempt }}   # own name per attempt, so a repeat never finds two
       - id: deploy
         if: env.FULL == 'true' || steps.check.outputs.changed == 'true'
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+      # GitHub sometimes can't find the upload right away: wait and try once more.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.run_attempt }}

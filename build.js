@@ -122,7 +122,10 @@ const card = (v, img, cls = 'card reveal', h = 'h3', eager = false) => `<article
       return `<li>${s.url ? `<a href="${esc(s.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join(''),
   };
-  const page = f => fs.readFileSync(path.join(root, 'src', f), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => fill[k] ?? m);
+  // Styles and scripts get a version in their address, so browsers never mix an old one with a new page.
+  const version = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(root, 'src', f))).digest('hex').slice(0, 8);
+  const page = f => fs.readFileSync(path.join(root, 'src', f), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => fill[k] ?? m)
+    .replace(/(href|src)="(style\.css|main\.js|front\.css|front\.js)"/g, (m, a, name) => `${a}="${name}?v=${version(name)}"`);
   fill.CONTACT = cfg.contactKey ? page('contact.html') : ''; // no key = no form
   fill.EMAIL = esc(cfg.company.email); fill.COMPANY = esc(cfg.company.name);
   const html = page('index.html');
